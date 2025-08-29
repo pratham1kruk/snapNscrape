@@ -1,6 +1,6 @@
 # app/schemas/api_model.py
 from pydantic import BaseModel, Field, HttpUrl, field_validator
-from typing import Optional
+from typing import Optional,List
 
 class OCRRequest(BaseModel):
     """
@@ -24,7 +24,7 @@ class ScrapeRequest(BaseModel):
     Schema for scraping API request.
     """
     url: str | HttpUrl = Field(..., description="Target webpage URL for scraping")
-    selector: Optional[str] = Field(default=None, description="Optional CSS selector to narrow scraping scope")
+    selectors: Optional[List[str]] = Field(default=None, description="Optional CSS selector to narrow scraping scope")
 
 
 class ScrapeResponse(BaseModel):

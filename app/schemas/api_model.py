@@ -32,8 +32,9 @@ class ScrapeResponse(BaseModel):
     """
     Schema for scraping API response.
     """
+    url: HttpUrl = Field(..., description="Target webpage URL for scraping")
     content: str = Field(..., description="Extracted content (text/HTML)")
-    cached: bool = Field(default=False, description="True if response was served from cache")
+    source: str = Field(..., description="'cache' or 'live'")
 
     # Example validator in Pydantic v2 style
     @field_validator("content")

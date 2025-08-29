@@ -2,7 +2,6 @@
 from pydantic import BaseModel, Field, HttpUrl, field_validator
 from typing import Optional
 
-
 class OCRRequest(BaseModel):
     """
     Schema for OCR API request.
@@ -24,7 +23,7 @@ class ScrapeRequest(BaseModel):
     """
     Schema for scraping API request.
     """
-    url: HttpUrl = Field(..., description="Target webpage URL for scraping")
+    url: str | HttpUrl = Field(..., description="Target webpage URL for scraping")
     selector: Optional[str] = Field(default=None, description="Optional CSS selector to narrow scraping scope")
 
 
@@ -32,7 +31,7 @@ class ScrapeResponse(BaseModel):
     """
     Schema for scraping API response.
     """
-    url: HttpUrl = Field(..., description="Target webpage URL for scraping")
+    url: str | HttpUrl = Field(..., description="Target webpage URL for scraping")
     content: str = Field(..., description="Extracted content (text/HTML)")
     source: str = Field(..., description="'cache' or 'live'")
 

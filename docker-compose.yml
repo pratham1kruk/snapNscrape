@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: snapnscrape-app
+    ports:
+      - "8086:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - TESSERACT_CMD=/usr/bin/tesseract
+    depends_on:
+      - redis
+    volumes:
+      - .:/snapNscrape
+    restart: unless-stopped
+
+  redis:
+    image: redis/redis-stack-server:latest
+    container_name: snapnscrape-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped

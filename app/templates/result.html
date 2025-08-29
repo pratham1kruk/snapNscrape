@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SnapNScrape Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f7f7fa;}
+        h1 { color: #235390;}
+        .snippet { color: #666; font-size: 1.01em; margin-bottom: 1rem;}
+        pre {
+            white-space: pre-wrap; 
+            word-break: break-word; 
+            background: #fff;
+            border: 1px solid #dde; 
+            padding: 1rem; 
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        a { color: #235390;}
+    </style>
+</head>
+<body>
+    <h1>SnapNScrape Result</h1>
+    <p class="snippet"><b>URL:</b> {{ url }}<br>
+       <b>Source:</b> {{ source | capitalize }}</p>
+    <h2>Extracted Text:</h2>
+    <pre>{{ content | e }}</pre>
+    <br>
+    <a href="/">&#8592; Back</a>
+</body>
+</html>
